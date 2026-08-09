@@ -1,0 +1,1160 @@
+/* ============================================================
+   1. RESET E BASE
+   ============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    background-color: #0D0A08;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container {
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* cores usadas no site, pra você reaproveitar em qualquer lugar:
+   fundo escuro   -> #0D0A08
+   fundo de cartão -> #17130F
+   dourado        -> #D4AF37
+   dourado claro  -> #c89b7b
+   texto claro    -> #f5f0eb
+   texto cinza    -> #C0B4A0
+   texto apagado  -> #8A7F72
+   linha/borda    -> #2A2420
+*/
+
+/* ============================================================
+   2. CABEÇALHO (igual em todas as páginas)
+   ============================================================ */
+header {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #A56B2A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+/* container da logo: o tamanho da logo é controlado AQUI, não na img */
+.logo {
+    display: flex;
+    align-items: center;
+    height: 10vh; /* <- mude esse número para aumentar/diminuir a logo */
+    width: auto;
+}
+
+.logo img {
+    height: 100%; /* a imagem sempre ocupa 100% da altura do .logo acima */
+    width: auto;
+}
+
+/* menu de navegação central */
+.ul {
+    display: flex;
+    align-items: center;
+    gap: 4%;
+}
+
+li {
+    display: inline-flex;
+    align-items: center;
+}
+
+li > a {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #C0B4A0;
+    text-decoration: none;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s, color 0.3s;
+    position: relative;
+}
+
+li > a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: #c89b7b;
+    transition: width 0.3s ease;
+}
+
+li > a:hover,
+li > a.ativo {
+    color: #D4AF37;
+}
+
+li > a:hover::after,
+li > a.ativo::after {
+    width: 100%;
+}
+
+.icones {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    list-style: none;
+}
+
+.icone-lupa,
+.icone-shop,
+.icone-perfil {
+    display: block;
+    width: 20px;
+    height: 20px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+
+.icone-lupa   { background-image: url(lupa.png); }
+.icone-shop   { background-image: url(shop.png); }
+.icone-perfil { background-image: url(perfil.png); }
+
+
+.botao-primario,
+.botao-secundario {
+    display: inline-block;
+    padding: 0.9rem 1.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 0.4rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.botao-primario {
+    background-color: #D4AF37;
+    color: #0D0A08;
+}
+
+.botao-secundario {
+    background-color: transparent;
+    color: #f5f0eb;
+    border: 1px solid rgba(245, 240, 235, 0.4);
+}
+
+.botao-primario:hover,
+.botao-secundario:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.linha-cafe {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #D4AF37;
+    display: inline-block;
+    padding: 0.2rem 1.2rem 0.6rem 1.2rem;
+    border-bottom: 2px solid #D4AF37;
+    margin-bottom: 1rem;
+}
+
+.divisor {
+    width: 70px;
+    height: 3px;
+    background: linear-gradient(90deg, #c89b7b, rgba(200, 155, 123, 0.2));
+    border-radius: 4px;
+    margin-top: 2.2rem;
+}
+
+/* imagem-placeholder: use essa classe em qualquer <div> onde depois
+   você vai colocar uma foto real. Troque o "background" por
+   background: url("assets/sua-imagem.jpg") center/cover; */
+.imagem-produto1{
+    background: linear-gradient(160deg, #3a2c1c, #17130F);
+    background-image: url(produto1.png);
+}
+
+/* ============================================================
+   4. HOME — seção principal (hero)
+   ============================================================ */
+.principal {
+    padding: 3rem 4rem 5rem;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(0, 0, 0, 0.92)),
+        url(cafe.png) center/cover no-repeat; /* AQUI: sua foto de café */
+    background-blend-mode: overlay;
+    border-radius: 2.5rem;
+    margin-top: 2rem;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.principal h1 {
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #f5f0eb;
+    max-width: 800px;
+}
+
+.principal h1 .destaque {
+    color: #D4AF37;
+    display: block;
+}
+
+.principal p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(245, 240, 235, 0.70);
+    max-width: 580px;
+    margin-top: 1.2rem;
+}
+
+.botoes-hero {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+/* faixa de categorias abaixo do hero */
+.faixa-categorias {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid #2A2420;
+}
+
+.item-categoria {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.icone-categoria {
+    font-size: 1.6rem;
+}
+
+.titulo-categoria {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #f5f0eb;
+}
+
+.legenda-categoria {
+    font-size: 0.75rem;
+    color: #8A7F72;
+    margin-top: 0.1rem;
+}
+
+/* seção "nossos favoritos" */
+.secao-favoritos {
+    padding: 4rem 0;
+}
+
+.cabecalho-secao {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.cabecalho-secao h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #f5f0eb;
+    margin-top: 0.5rem;
+}
+
+/* faixa de benefícios */
+.faixa-beneficios {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 2rem;
+    background-color: #17130F;
+    border-radius: 1.5rem;
+    margin-bottom: 4rem;
+}
+
+.item-beneficio {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+    color: #f5f0eb;
+}
+
+.item-beneficio span {
+    font-size: 1.4rem;
+}
+
+.item-beneficio small {
+    color: #8A7F72;
+    font-weight: 400;
+}
+
+/* seção "sobre a Canddius" (versão curta, usada na Home) */
+.secao-sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 3rem 0;
+}
+
+.imagem-sobre {
+    background-image: url(imagem-sobre.png);
+    aspect-ratio: 4 / 3;
+    
+}
+
+.texto-sobre p {
+    color: rgba(245, 240, 235, 0.75);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.texto-sobre .botao-primario {
+    margin-top: 1rem;
+}
+
+/* faixa de estatísticas (números grandes) */
+.secao-estatisticas {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 3rem 0 4rem;
+    text-align: center;
+}
+
+.numero-estatistica {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #D4AF37;
+}
+
+.rotulo-estatistica {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8A7F72;
+    margin-top: 0.3rem;
+}
+
+/* ============================================================
+   5. PÁGINA "QUEM SOMOS"
+   ============================================================ */
+.pagina-titulo {
+    padding: 3rem 0 1rem;
+    text-align: left;
+}
+
+.pagina-titulo h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #f5f0eb;
+    margin-top: 0.6rem;
+    max-width: 700px;
+}
+
+.secao-historia {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 2rem 0 3rem;
+}
+
+.imagem-historia {
+    aspect-ratio: 4 / 3;
+    border-radius: 1.5rem;
+}
+
+.texto-historia p {
+    color: rgba(245, 240, 235, 0.75);
+    line-height: 1.7;
+    margin-top: 1rem;
+}
+
+/* grade "nossos valores" */
+.grade-valores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    padding: 3rem 0;
+}
+
+.cartao-valor {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.icone-valor {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+}
+
+.cartao-valor h3 {
+    font-size: 0.95rem;
+    color: #f5f0eb;
+    margin-bottom: 0.5rem;
+}
+
+.cartao-valor p {
+    font-size: 0.8rem;
+    color: #8A7F72;
+    line-height: 1.5;
+}
+
+/* faixa de números com fundo marrom (como no mockup "Quem Somos") */
+.faixa-numeros {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    background-color: #4A3520;
+    border-radius: 1.2rem;
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+/* ============================================================
+   6. PÁGINA "BUSCA"
+   ============================================================ */
+.secao-busca-topo {
+    text-align: center;
+    padding: 3.5rem 0 2.5rem;
+}
+
+.secao-busca-topo h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #f5f0eb;
+    margin-bottom: 1.5rem;
+}
+
+.caixa-busca {
+    display: flex;
+    max-width: 640px;
+    margin: 0 auto 1.5rem;
+    gap: 0.6rem;
+}
+
+.caixa-busca input {
+    flex: 1;
+    padding: 0.9rem 1.2rem;
+    background-color: #17130F;
+    border: 1px solid #2A2420;
+    border-radius: 0.5rem;
+    color: #f5f0eb;
+    font-size: 0.9rem;
+}
+
+.caixa-busca input::placeholder {
+    color: #6B6259;
+}
+
+.buscas-populares {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+.tag-busca {
+    padding: 0.5rem 1rem;
+    background-color: #17130F;
+    border: 1px solid #2A2420;
+    border-radius: 2rem;
+    font-size: 0.78rem;
+    color: #C0B4A0;
+    text-decoration: none;
+}
+
+.tag-busca:hover {
+    border-color: #D4AF37;
+    color: #D4AF37;
+}
+
+/* ============================================================
+   7. LAYOUT COM FILTROS + GRADE DE PRODUTOS
+   (usado na página "Busca" e na página "Grade de Produtos")
+   ============================================================ */
+.layout-catalogo {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 2.5rem;
+    padding: 2rem 0 4rem;
+}
+
+.barra-filtros {
+    background-color: #17130F;
+    border: 1px solid #2A2420;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    align-self: start;
+}
+
+.barra-filtros h3 {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #D4AF37;
+    margin-bottom: 1rem;
+}
+
+.lista-filtro {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.lista-filtro li {
+    display: block;
+    margin-bottom: 0.7rem;
+}
+
+.lista-filtro a,
+.lista-filtro label {
+    color: #C0B4A0;
+    text-decoration: none;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.lista-filtro a:hover,
+.lista-filtro label:hover {
+    color: #D4AF37;
+}
+
+.cabecalho-catalogo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.cabecalho-catalogo p {
+    color: #8A7F72;
+    font-size: 0.85rem;
+}
+
+.seletor-ordenar {
+    background-color: #17130F;
+    border: 1px solid #2A2420;
+    color: #C0B4A0;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+}
+
+/* grade de cartões de produto — reutilizada em Home, Busca e Grade de Produtos */
+.grade-produtos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    
+}
+
+.cartao-produto {
+    background-color: #17130F;
+    border: 1px solid #2A2420;
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform 0.25s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.cartao-produto:hover {
+    transform: translateY(-4px);
+   
+}
+
+.imagem-produto {
+background-image: url(produto1.png);
+background-repeat: no-repeat;
+    aspect-ratio: 1 / 1;
+    position: relative;
+
+  
+}
+
+.botao-favorito {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(13, 10, 8, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+.info-produto {
+    padding: 1rem;
+}
+
+.nome-produto {
+    font-size: 0.9rem;
+    color: #f5f0eb;
+    margin-bottom: 0.3rem;
+}
+
+.peso-produto {
+    font-size: 0.75rem;
+    color: #6B6259;
+    margin-bottom: 0.4rem;
+}
+
+.preco-produto {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #D4AF37;
+}
+
+/* faixa de garantias (frete grátis, pagamento seguro etc) */
+.faixa-garantias {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 1.8rem;
+    background-color: #17130F;
+    border-radius: 1.2rem;
+    margin: 2rem 0;
+}
+
+.item-garantia {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.8rem;
+    color: #C0B4A0;
+}
+
+/* ============================================================
+   8. PÁGINA "PRODUTO INDIVIDUAL"
+   ============================================================ */
+.trilha-navegacao {
+    padding: 1.5rem 0 0.5rem;
+    font-size: 0.78rem;
+    color: #8A7F72;
+}
+
+.trilha-navegacao a {
+    color: #8A7F72;
+    text-decoration: none;
+}
+
+.trilha-navegacao a:hover {
+    color: #D4AF37;
+}
+
+.layout-produto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding: 1.5rem 0 3rem;
+}
+
+.imagem-produto-principal {
+    aspect-ratio: 1 / 1;
+    border-radius: 1.2rem;
+    margin-bottom: 1rem;
+    
+
+}
+
+.miniaturas-produto {
+    display: flex;
+    gap: 0.8rem;
+    background-image:ur;
+}
+
+.miniatura {
+    width: 70px;
+    height: 70px;
+    border-radius: 0.6rem;
+    border: 1px solid #2A2420;
+    cursor: pointer;
+}
+
+.detalhes-produto h1 {
+    font-size: 1.9rem;
+    color: #f5f0eb;
+    margin-bottom: 0.5rem;
+}
+
+.avaliacao-produto {
+    color: #D4AF37;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.avaliacao-produto span {
+    color: #8A7F72;
+}
+
+.preco-produto-grande {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #D4AF37;
+    margin-bottom: 1.2rem;
+}
+
+.descricao-produto {
+    color: rgba(245, 240, 235, 0.75);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+.lista-caracteristicas {
+    list-style: none;
+    margin-bottom: 1.5rem;
+}
+
+.lista-caracteristicas li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: #C0B4A0;
+    margin-bottom: 0.5rem;
+}
+
+.seletor-tamanho {
+    display: flex;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+}
+
+.opcao-tamanho {
+    padding: 0.6rem 1.2rem;
+    border: 1px solid #2A2420;
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    color: #C0B4A0;
+    cursor: pointer;
+    background: transparent;
+}
+
+.opcao-tamanho.selecionado {
+    border-color: #D4AF37;
+    color: #D4AF37;
+}
+
+.linha-compra {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.seletor-quantidade {
+    display: flex;
+    align-items: center;
+    border: 1px solid #2A2420;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.seletor-quantidade button {
+    background: transparent;
+    border: none;
+    color: #f5f0eb;
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.seletor-quantidade span {
+    padding: 0 1rem;
+    color: #f5f0eb;
+}
+
+/* ============================================================
+   9. PÁGINA "CONTATO"
+   ============================================================ */
+.layout-contato {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+    padding: 2rem 0 3rem;
+}
+
+.formulario-contato {
+    background-color: #17130F;
+    border: 1px solid #2A2420;
+    border-radius: 1.2rem;
+    padding: 2rem;
+}
+
+.campo-formulario {
+    margin-bottom: 1.2rem;
+}
+
+.campo-formulario label {
+    display: block;
+    font-size: 0.78rem;
+    color: #8A7F72;
+    margin-bottom: 0.4rem;
+}
+
+.campo-formulario input,
+.campo-formulario textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background-color: #0D0A08;
+    border: 1px solid #2A2420;
+    border-radius: 0.5rem;
+    color: #f5f0eb;
+    font-family: inherit;
+    font-size: 0.85rem;
+}
+
+.campo-formulario textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.info-contato h3 {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #D4AF37;
+    margin-bottom: 1.2rem;
+}
+
+.item-info-contato {
+    display: flex;
+    gap: 0.9rem;
+    margin-bottom: 1.4rem;
+}
+
+.item-info-contato strong {
+    display: block;
+    font-size: 0.85rem;
+    color: #f5f0eb;
+    margin-bottom: 0.2rem;
+}
+
+.item-info-contato span {
+    font-size: 0.8rem;
+    color: #8A7F72;
+}
+
+.mapa-placeholder {
+    aspect-ratio: 16 / 10;
+    border-radius: 1rem;
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6B6259;
+    font-size: 0.8rem;
+}
+
+/* ============================================================
+   10. PÁGINA "CADASTRO"
+   ============================================================ */
+.secao-cadastro {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 0 5rem;
+}
+
+.cartao-cadastro {
+    width: 100%;
+    max-width: 460px;
+    background-color: #17130F;
+    border: 1px solid #2A2420;
+    border-radius: 1.2rem;
+    padding: 2.5rem;
+    text-align: center;
+}
+
+.cartao-cadastro h1 {
+    font-size: 1.6rem;
+    color: #f5f0eb;
+    margin-bottom: 0.5rem;
+}
+
+.cartao-cadastro > p {
+    font-size: 0.85rem;
+    color: #8A7F72;
+    margin-bottom: 1.8rem;
+}
+
+.cartao-cadastro .campo-formulario {
+    text-align: left;
+}
+
+.linha-termos {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: #8A7F72;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.linha-termos a {
+    color: #D4AF37;
+    text-decoration: none;
+}
+
+.cartao-cadastro .botao-primario {
+    width: 100%;
+}
+
+.rodape-cadastro {
+    font-size: 0.8rem;
+    color: #8A7F72;
+    margin-top: 1.5rem;
+}
+
+.rodape-cadastro a {
+    color: #D4AF37;
+    text-decoration: none;
+}
+
+/* ============================================================
+   11. PÁGINA "CARRINHO"
+   ============================================================ */
+.layout-carrinho {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2.5rem;
+    padding: 2rem 0 4rem;
+}
+
+.tabela-carrinho {
+    background-color: #17130F;
+    border: 1px solid #2A2420;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.linha-carrinho {
+    display: grid;
+    grid-template-columns: 90px 1fr auto auto auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem;
+    border-bottom: 1px solid #2A2420;
+}
+
+.linha-carrinho:last-child {
+    border-bottom: none;
+}
+
+.miniatura-carrinho {
+    width: 70px;
+    height: 70px;
+    border-radius: 0.6rem;
+}
+
+.nome-item-carrinho {
+    font-size: 0.9rem;
+    color: #f5f0eb;
+}
+
+.peso-item-carrinho {
+    font-size: 0.75rem;
+    color: #6B6259;
+    margin-top: 0.2rem;
+}
+
+.preco-item-carrinho {
+    font-size: 0.85rem;
+    color: #C0B4A0;
+}
+
+.botao-remover {
+    background: transparent;
+    border: none;
+    color: #8A7F72;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.resumo-pedido {
+    background-color: #17130F;
+    border: 1px solid #2A2420;
+    border-radius: 1rem;
+    padding: 1.8rem;
+    align-self: start;
+}
+
+.resumo-pedido h3 {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #D4AF37;
+    margin-bottom: 1.2rem;
+}
+
+.linha-resumo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #C0B4A0;
+    margin-bottom: 0.8rem;
+}
+
+.linha-resumo.total {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #f5f0eb;
+    border-top: 1px solid #2A2420;
+    padding-top: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.resumo-pedido .botao-primario {
+    width: 100%;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* ============================================================
+   12. RODAPÉ
+   ============================================================ */
+.rodape {
+    width: 100%;
+    border-top: 1px solid #A56B2A;
+    margin-top: 2rem;
+    padding-top: 3rem;
+}
+
+.rodape-conteudo {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.rodape-marca p {
+    color: #8A7F72;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-top: 1rem;
+}
+
+.rodape-coluna h4 {
+    color: #D4AF37;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.rodape-coluna a,
+.rodape-coluna p {
+    display: block;
+    color: #8A7F72;
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+}
+
+.rodape-coluna a:hover {
+    color: #D4AF37;
+}
+
+.rodape-copy {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #6B6259;
+    padding: 1.5rem 0;
+    border-top: 1px solid #2A2420;
+}
+
+/* ============================================================
+   13. RESPONSIVO (telas menores que 900px)
+   ============================================================ */
+@media (max-width: 900px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .grade-produtos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .secao-sobre,
+    .secao-historia,
+    .layout-produto,
+    .layout-contato {
+        grid-template-columns: 1fr;
+    }
+
+    .layout-catalogo {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-valores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .rodape-conteudo {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .layout-carrinho {
+        grid-template-columns: 1fr;
+    }
+
+    .linha-carrinho {
+        grid-template-columns: 60px 1fr;
+        grid-template-areas:
+            "img nome"
+            "img preco";
+    }
+}
